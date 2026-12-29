@@ -1,0 +1,6 @@
+# Cloudflare Pages / Netlify redirects.
+/technology /docs/concepts/specifications/ 301
+/technology/ /docs/concepts/specifications/ 301
+# The whitepaper has no page of its own. Old links go to the PDF.
+/whitepaper https://github.com/cyphercoin-project/cyphercoin-whitepaper/blob/main/WHITEPAPER.pdf 302
+/whitepaper/ https://github.com/cyphercoin-project/cyphercoin-whitepaper/blob/main/WHITEPAPER.pdf 302

@@ -1,0 +1,79 @@
+---
+import Base, { GITHUB } from "../layouts/Base.astro";
+---
+
+<Base
+  title="Security | CypherCoin"
+  description="How to report a security problem in CypherCoin in private, what is in scope and when we answer."
+  active=""
+>
+  <div class="page page-header" data-live-field>
+    <span class="kicker">security</span>
+    <h1 data-decrypt>Report a problem. Stay safe.</h1>
+    <p class="tagline">
+      Report it in private, not in a public issue.
+    </p>
+  </div>
+  <section>
+    <span class="kicker">01 report</span>
+    <h2>How to report</h2>
+    <div class="prose">
+      <p>
+        Use the private report form on GitHub. Only you and the maintainers can
+        see the report. You need a GitHub account.
+      </p>
+      <p>
+        <a class="btn primary" href={`${GITHUB}/security/advisories/new`} target="_blank" rel="noopener noreferrer">Report privately</a>
+      </p>
+      <p>Include these facts.</p>
+      <ul>
+        <li>The part with the problem, such as consensus, network, wallet or desktop app.</li>
+        <li>The steps to reproduce it, or a proof of concept.</li>
+        <li>The effect of the problem.</li>
+      </ul>
+      <p>
+        You can also read <a href={`${GITHUB}/blob/main/SECURITY.md`} target="_blank" rel="noopener noreferrer">SECURITY.md</a> and <a href="/.well-known/security.txt">security.txt</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">02 what to expect</span>
+    <h2>Our response</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Answer.</strong> We tell you within 72 hours that we have your report.</li>
+        <li><strong>Check.</strong> We tell you within 14 days if we can confirm the problem.</li>
+        <li><strong>Date.</strong> We agree with you when to publish the problem.</li>
+        <li><strong>Public advisory.</strong> We publish the fix and an advisory. We can request a CVE.</li>
+        <li><strong>Fix time.</strong> We do not promise a fixed time yet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">03 scope</span>
+    <h2>What is in scope</h2>
+    <div class="prose">
+      <ul>
+        <li>The chain, consensus rules, network, wallet, private payments and RPC.</li>
+        <li>The desktop app.</li>
+        <li>The block explorer.</li>
+        <li>Release files and the build process.</li>
+      </ul>
+      <p>
+        Two things are not in scope. These are testnet seed nodes that are
+        offline, and attacks that need physical access to an unlocked computer.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">04 thanks</span>
+    <h2>Thank you list</h2>
+    <p class="callout good">
+      <strong>The list is empty.</strong> We add people who report a real problem,
+      if they agree.
+    </p>
+  </section>
+</Base>

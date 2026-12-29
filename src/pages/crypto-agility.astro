@@ -1,0 +1,93 @@
+---
+import Learn from "../layouts/Learn.astro";
+import Say from "../components/Say.astro";
+import "../styles/learn/agility.css";
+
+const LABELS: [string, string, string][] = [
+  ["address", "Signature", "The first byte of a new address. After a re-key, the record of your key on the chain. ML-DSA-87 today."],
+  ["sealed note", "Encryption", "The first byte of each private note. ML-KEM-1024 today."],
+  ["proof", "Proof system", "A label on the proof of each private payment. Plonky3 STARKs today."],
+];
+const STEPS: [string, string][] = [
+  ["Proposal", "The change starts as a public proposal. Anyone can read it and object."],
+  ["Release", "A release adds the new algorithm. The network does not allow it yet."],
+  ["Signal", "Miners show that they are ready. The change needs 90% of the blocks in one day."],
+  ["Wait", "The change starts four weeks later. Everyone has time to update."],
+  ["Move", "You move to the new algorithm when you are ready."],
+];
+---
+
+<Learn
+  title="Crypto agility | CypherCoin"
+  description="How CypherCoin can change its cryptography. Every signature, note and proof names its algorithm, an open upgrade adds new ones, and a re-key keeps your address and balance."
+  active="Crypto agility"
+  headline="New cryptography. Same address."
+>
+  <Fragment slot="lead">No algorithm is strong forever. When a better one comes, the network can change to it. Your address and your balance stay the same.</Fragment>
+
+  <section class="act" id="rekey" data-act data-part data-scene="0" data-full>
+    <div class="act-view">
+      <canvas class="act-board" data-board aria-hidden="true"></canvas>
+      <div class="act-copy">
+        <span class="lbl">01 / Re-key</span>
+        <h2>Change your key, keep your address</h2>
+        <p>A re-key gives your public address a new key.</p>
+        <p>Your address and your balance stay the same. You do not send your coins to a new address.</p>
+        <p><strong>Change your key in time.</strong> If an old algorithm is no longer safe, the network can stop it. Make a new key before that day. If you are late, your 24 words still let you do it.</p>
+      </div>
+      <div class="act-stage" data-zone>
+        <noscript><img class="end-picture" src="/learn/rekey.webp" width="1053" height="972" alt="" /></noscript>
+        <p class="fixed" aria-hidden="true"><span>Your address</span><strong>cyph1…example</strong><span>Same balance</span></p>
+        <p class="act-tag" aria-hidden="true"><span data-now-key>New key, new algorithm</span></p>
+        <button class="again" type="button" data-again hidden>Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="labels-part" id="schemes" data-part data-quiet data-scene="0" data-full>
+    <span class="lbl">02 / Labels</span>
+    <h2>Every object names its algorithm</h2>
+    <ul class="beams">
+      {LABELS.map(([what, name, text]) => (
+        <li data-part>
+          <p class="beam" aria-hidden="true"><span class="tab">label</span><span class="rest">{what}</span></p>
+          <h3>{name}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="aside">
+      The signature or the proof of the transaction covers all three labels, so
+      nobody can change them. Nodes refuse a label that the network does not
+      allow. A retired label is never used again.
+    </p>
+  </section>
+
+  <section class="act" id="upgrades" data-act data-part data-scene="0" data-full>
+    <div class="act-view way-view">
+      <div>
+        <span class="lbl">03 / Upgrades</span>
+        <h2>How the network adds an algorithm</h2>
+      </div>
+      <ol class="way" data-zone>
+        {STEPS.map(([name, text], i) => (
+          <li data-stop>
+            <span class="way-fill" aria-hidden="true"></span>
+            <span class="way-n" aria-hidden="true">{i + 1}</span>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Say id="control" label="04 / Control" title="No developer key can stop or change the network" scene={0}>
+    <p>A node uses a new rule only when its owner installs the release. Nobody else can change the rules on your node.</p>
+    <p>A second signature algorithm is already in the software, but it is off. See <a href="/quantum/#backup">the backup signature</a>.</p>
+  </Say>
+</Learn>
+
+<script>
+  import "../scripts/learn/agility";
+</script>

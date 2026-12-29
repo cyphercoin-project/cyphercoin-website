@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/strands.css";
+import "../styles/roadmap.css";
+
+type State = "done" | "now" | "next" | "later";
+
+// The parts of the timeline, in order. The number is the strand formation
+// behind the part (scripts/strands/render.ts).
+const PARTS: [State, string, number][] = [
+  ["done", "Done", 3],
+  ["now", "Now", 4],
+  ["next", "Next", 5],
+  ["later", "Later", 0],
+];
+
+// All steps, in order. To move a step to another part, change its first word.
+const STEPS: [State, string, string][] = [
+  ["done", "Quantum safety", "Signatures, hashes and encryption that resist quantum computers."],
+  ["done", "Private payments", "Hidden sender, receiver and amount."],
+  ["done", "Desktop app", "Wallet, miner and node in one."],
+  ["done", "Bitcoin swaps", "Over Lightning."],
+  ["now", "CypherFold", "More payments in each block."],
+  ["now", "More privacy", "Cover traffic and a hidden wallet."],
+  ["now", "Security tests", "Before the testnet starts."],
+  ["next", "Public testnet", "Anyone can join."],
+  ["later", "Mobile wallet", "iPhone and Android."],
+  ["later", "Mainnet", "The real coin starts here."],
+];
+
+// A wrong word must stop the build, not hide a step.
+for (const [state, title] of STEPS) {
+  if (!PARTS.some(([id]) => id === state)) throw new Error(`roadmap: "${title}" has the unknown state "${state}"`);
+}
+const parts = PARTS.map(([id, label, scene]) => ({ id, label, scene, steps: STEPS.filter(([s]) => s === id) })).filter((p) => p.steps.length > 0);
+// The bright line ends at the last step that is done or in work.
+const lit = parts.flatMap((p) => p.steps).filter(([s]) => s === "done" || s === "now");
+const end = lit[lit.length - 1];
+---
+
+<Base
+  plain
+  title="Roadmap | CypherCoin"
+  description="The steps from the first code to the public testnet and mainnet. Mainnet starts when the testnet shows that the network works."
+  active="Roadmap"
+>
+  <canvas class="strands road-field" data-strands data-share="0.6" aria-hidden="true"></canvas>
+
+  <div class="road">
+    <header class="road-head" data-scene="0" data-bright>
+      <div class="pool">
+        <h1>The road to mainnet.</h1>
+        <p>See what is done, what we build now and what comes next.</p>
+      </div>
+    </header>
+
+    <ol class="line">
+      {parts.map(({ id, label, scene, steps }) => (
+        <li class:list={["stretch", id]} data-scene={scene} data-full>
+          <h2 data-part>{label}</h2>
+          <ol>
+            {steps.map((step) => (
+              <li class:list={["stop", { lit: lit.includes(step), tip: step === end }]} data-part>
+                {lit.includes(step) && <span class="fill" data-fill aria-hidden="true"></span>}
+                <span class="dot" aria-hidden="true"></span>
+                <div class="pool">
+                  <h3>{step[1]}<span class="sr-only">, {label.toLowerCase()}</span></h3>
+                  <p>{step[2]}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))}
+    </ol>
+
+    <div class="road-end" data-scene="6" data-bright aria-hidden="true"></div>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/roadmap";
+</script>

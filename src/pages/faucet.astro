@@ -1,0 +1,73 @@
+---
+import Base, { GITHUB } from "../layouts/Base.astro";
+---
+
+<Base
+  title="Faucet | CypherCoin"
+  description="The CypherCoin faucet gives free test coins on the testnet. Test coins have no value."
+  active=""
+>
+  <div class="page page-header" data-live-field>
+    <span class="kicker">faucet</span>
+    <h1 data-decrypt>Free test coins.</h1>
+    <p class="tagline">
+      Only for the testnet. Test coins have no value.
+    </p>
+  </div>
+  <section>
+    <span class="kicker">01 what it is</span>
+    <h2>Test coins without mining</h2>
+    <div class="prose">
+      <p>
+        The faucet gives you a small amount of test coins. You can then try a
+        payment or a swap without mining.
+      </p>
+      <p>
+        In the desktop app, open Wallet, then Receive, and press <strong>Get test coins</strong>.
+      </p>
+      <p class="callout">
+        <strong>Not live yet.</strong> The faucet opens with the public
+        testnet. The app connects to it through Tor.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">02 how a claim works</span>
+    <h2>A small task, then coins</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">01</span>
+        <strong>Ask</strong> Your wallet sends your address. The faucet refuses at once if you got coins today or if it has no more coins for the day.
+      </li>
+      <li class="step">
+        <span class="step-n">02</span>
+        <strong>Do a small task</strong> Your computer solves a small proof of work. This takes about 10 to 30 seconds on one processor core. It makes many false claims expensive.
+      </li>
+      <li class="step">
+        <span class="step-n">03</span>
+        <strong>Get paid</strong> The faucet checks the result and pays your public or private address.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="kicker">03 limits</span>
+    <h2>Daily limits</h2>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead><tr><th>Limit</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td>Coins for each claim</td><td>10 CYPHR</td></tr>
+          <tr><td>Claims for each address in one UTC day</td><td>1</td></tr>
+          <tr><td>Coins from the faucet in one UTC day</td><td>1,000 CYPHR</td></tr>
+          <tr><td>Proof of work for each claim</td><td>24 bits</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small">
+      These are the default values. The person who runs the faucet can change
+      them. If the faucet is busy, try again later.
+    </p>
+  </section>
+</Base>

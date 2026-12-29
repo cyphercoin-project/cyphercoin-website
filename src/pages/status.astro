@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+// Set the address of CypherScan in this file. The page is "Not live yet" until then.
+import { EXPLORER_ORIGIN } from "../lib/explorer.js";
+
+const live = EXPLORER_ORIGIN !== "";
+---
+
+<Base
+  title="Status | CypherCoin"
+  description="The status of the CypherCoin testnet. Block height, uptime and seed nodes."
+  active="Status"
+>
+  <div class="page page-header" data-live-field>
+    <span class="kicker">status</span>
+    <h1 data-decrypt>Is the network running?</h1>
+    <p class="tagline">
+      The live status of the public testnet.
+    </p>
+  </div>
+  {!live && (
+    <section>
+      <p class="callout">
+        <strong>Not live yet.</strong> The block explorer and its status page open
+        with the public testnet. You then find the link here.
+      </p>
+    </section>
+  )}
+
+  {live && (
+    <section class="status-live" data-explorer={EXPLORER_ORIGIN} data-state="nojs">
+      <div class="status-head" role="status">
+        <span class="status-mark" aria-hidden="true"></span>
+        <h2 data-s="headline">Status of the network</h2>
+      </div>
+      <p class="status-detail" data-s="detail">
+        This page needs JavaScript to show the status. You can also open the status page of CypherScan.
+      </p>
+
+      <div data-s="figures" hidden>
+        <div class="stat-band">
+          <div class="stat"><span class="stat-value" data-s="height"></span><span class="stat-label">Block height</span></div>
+          <div class="stat"><span class="stat-value" data-s="run"></span><span class="stat-label">Time since the first block</span></div>
+        </div>
+
+        <h3>Uptime in the last 90 days</h3>
+        <div class="status-bars" data-s="bars" role="img"></div>
+        <p class="status-key">
+          <span class="status-bar normal" aria-hidden="true"></span> Full bar. Normal.
+          <span class="status-bar slow" aria-hidden="true"></span> Half bar. Slow, with a wait of more than 10 minutes.
+          <span class="status-bar long" aria-hidden="true"></span> Short striped bar. A wait of more than 30 minutes.
+        </p>
+        <p data-s="summary"></p>
+        <details>
+          <summary>Show each day</summary>
+          <ul class="status-days" data-s="list"></ul>
+        </details>
+
+        <h3>Seed nodes</h3>
+        <p data-s="seeds"></p>
+        <ul class="status-seeds" data-s="seed-list"></ul>
+      </div>
+
+      <p><a class="btn primary" href={`${EXPLORER_ORIGIN}/status`} rel="noopener noreferrer">Open the status page of CypherScan</a></p>
+      <p class="small">This page asks CypherScan for the figures. It sends no cookie.</p>
+    </section>
+  )}
+
+  <section>
+    <span class="kicker">what it shows</span>
+    <h2>{live ? "What CypherScan shows" : "What the status page shows"}</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Height.</strong> The newest block and its age.</li>
+        <li><strong>Running time.</strong> The time since the first block.</li>
+        <li><strong>Uptime.</strong> One bar for each of the last 90 days. It shows if blocks came on time.</li>
+        <li><strong>Seed nodes.</strong> The seed nodes that answer. New nodes use them to find other nodes.</li>
+      </ul>
+      <p>
+        We announce a testnet restart first. See the <a href="/testnet-reset/">reset policy</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import "../scripts/status";
+</script>
+
+<style is:global>
+  .status-head { display: flex; align-items: center; gap: 0.8rem; }
+  .status-head h2 { margin: 0; }
+  /* The sign has another shape for each state, so colour is not the only sign. */
+  .status-mark::before { content: "\25CB"; font-size: 1.6rem; color: var(--muted); }
+  [data-state="running"] .status-mark::before { content: "\25CF"; color: var(--accent); }
+  [data-state="slow"] .status-mark::before { content: "\25B2"; color: var(--warn); }
+  [data-state="unknown"] .status-mark::before { content: "?"; font-weight: 700; color: var(--warn); }
+  .status-detail { color: var(--muted); }
+  .status-live h3 { margin-top: 2rem; }
+  .status-live .stat-value { font-size: 1.3rem; white-space: nowrap; }
+  .status-bars { display: flex; align-items: flex-end; gap: 1px; height: 40px; }
+  .status-bars .status-bar { flex: 1 1 0; min-width: 0; max-width: 12px; }
+  .status-bar { display: inline-block; height: 100%; background: var(--accent); }
+  .status-bar.slow { height: 55%; background: var(--warn); }
+  .status-bar.long { height: 30%; background: repeating-linear-gradient(45deg, var(--warn) 0 2px, transparent 2px 4px); }
+  .status-key { color: var(--muted); font-size: 0.875rem; }
+  .status-key .status-bar { width: 10px; height: 16px; margin-left: 0.6rem; vertical-align: text-bottom; }
+  .status-key .status-bar.slow { height: 9px; vertical-align: baseline; }
+  .status-key .status-bar.long { height: 6px; vertical-align: baseline; }
+  .status-days, .status-seeds { overflow-wrap: anywhere; font-family: var(--mono); font-size: 0.875rem; color: var(--muted); }
+</style>

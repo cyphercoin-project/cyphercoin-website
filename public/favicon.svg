@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CypherCoin mark for 16 px, such as a browser tab: ring, state pointer and three short axes. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 28 200 200" width="200" height="200" role="img" aria-label="CypherCoin"><circle cx="128" cy="128" r="91" fill="#04150b" stroke="#39FF8E" stroke-width="17"/><path d="M128 128V70M128 128H186M128 128L88 168" stroke="#39FF8E" stroke-width="15" stroke-linecap="round"/><path d="M128 128L172 84" stroke="#fff" stroke-width="20" stroke-linecap="round"/><circle cx="174" cy="82" r="21" fill="#fff"/></svg>

@@ -1,0 +1,140 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/strands.css";
+import "../styles/home.css";
+import { GITHUB } from "../layouts/Base.astro";
+
+// The genesis message, exactly as in the genesis block (src/chain.rs,
+// genesis_message_base). The two sentences are joined by one space there;
+// here each sentence is shown on its own line, words unchanged.
+const GENESIS = [
+  "Privacy is not a crime. The digital panopticon is.",
+  "CypherCoin is quantum-proof money for those who refuse to be surveilled.",
+];
+const LINES = GENESIS.flatMap((s) => s.split(/(?<=\.) /));
+// One tick per section at the right edge.
+const SECTIONS: [string, string][] = [
+  ["top", "Genesis"],
+  ["quantum", "Quantum safe"],
+  ["private", "Private"],
+  ["agility", "Crypto agility"],
+  ["mine", "Mine"],
+  ["open", "Tokenomics"],
+  ["join", "Join"],
+];
+---
+
+<Base
+  film
+  title="CypherCoin | Private money, made to resist quantum computers"
+  description="CypherCoin is private, quantum-safe proof-of-work money. No premine. Open source."
+>
+  <canvas class="strands" data-strands aria-hidden="true"></canvas>
+
+  <nav class="ticks" aria-label="Sections">
+    {SECTIONS.map(([id, label]) => ( <a href={`#${id}`} data-tick><span class="sr-only">{label}</span></a> ))}
+  </nav>
+
+  <div class="reel" data-reel><div class="reel-view">
+  <section class="gen-hero" id="top" data-scene="0">
+    <div class="hero-inner" data-calm>
+      <p class="gen-label">Genesis block · 0</p>
+      <h1 class="genesis">
+        {LINES.map((line, i) => (
+          <span class:list={["gl", { last: i === LINES.length - 1 }]}>
+            {line}{i < LINES.length - 1 ? " " : <span class="cursor" aria-hidden="true"></span>}
+          </span>
+        ))}
+      </h1>
+      <div class="buttons">
+        <span class="btn primary lg soon" aria-disabled="true">App coming soon</span>
+        <a class="btn lg" href="#quantum">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="quantum" data-part data-scene="2">
+    <div class="copy" data-calm>
+      <span class="lbl">01 / Quantum safe</span>
+      <h2>Made to resist quantum computers.</h2>
+      <p>This covers signatures, encryption and privacy proofs. <span class="nb">ML-DSA-87</span> signs payments and <span class="nb">ML-KEM-1024</span> encrypts private details. Both have the highest NIST security level.</p>
+      <a class="more-link" href="/quantum/">Read about quantum safety →</a>
+    </div>
+    <figure class="fig">
+      <div class="stage" data-stage aria-hidden="true"></div>
+    </figure>
+  </section>
+
+  <section class="part flip" id="private" data-part data-scene="1">
+    <div class="copy" data-calm>
+      <span class="lbl">02 / Private</span>
+      <h2>Privacy is not a crime.</h2>
+      <p>A private payment hides the sender, the receiver and the amount. The network sees a proof, not the details. The proof shows that the coins are real and not spent twice. You can show a payment to a person you choose.</p>
+      <a class="more-link" href="/privacy/">How privacy works →</a>
+    </div>
+    <figure class="fig">
+      <div class="stage" data-stage aria-hidden="true"></div>
+    </figure>
+  </section>
+
+  <section class="part" id="agility" data-part data-scene="3">
+    <div class="copy" data-calm>
+      <span class="lbl">03 / Crypto agility</span>
+      <h2>New cryptography. Same address.</h2>
+      <p>No algorithm is strong forever. When a better one comes, the network can change to it. You make a new key in your wallet. Your address and your balance stay the same.</p>
+      <a class="more-link" href="/crypto-agility/">How upgrades work →</a>
+    </div>
+    <figure class="fig">
+      <div class="stage" data-stage aria-hidden="true"></div>
+    </figure>
+  </section>
+
+  <section class="part flip" id="mine" data-part data-scene="4">
+    <div class="copy" data-calm>
+      <span class="lbl">04 / Mine</span>
+      <h2>Start mining. Your computer does the rest.</h2>
+      <p><strong class="hl">CypherFold</strong><br />It does not run yet. We plan to start it with the testnet. It will merge the proofs of many private payments into one, so more payments fit in a block. A computer with 16 GB of memory will be able to help and earn a part of the fees.</p>
+      <p>You can also mine with a normal computer. When it finds a block, you earn new coins and fees. They go to your private balance.</p>
+      <a class="more-link" href="/mining/">Mining and CypherFold →</a>
+    </div>
+    <figure class="fig">
+      <div class="stage" data-stage aria-hidden="true"></div>
+    </figure>
+  </section>
+
+  <section class="part" id="open" data-part data-scene="5">
+    <div class="copy" data-calm>
+      <span class="lbl">05 / Tokenomics</span>
+      <h2>Four numbers to know.</h2>
+      <p>Every coin comes from mining.</p>
+      <dl class="stats">
+        <div><dt>Max supply</dt><dd><span data-count-to="27" data-suffix="M">27M</span> <small>CYPHR</small></dd></div>
+        <div><dt>Block time</dt><dd><span data-count-to="30">30</span> <small>s</small></dd></div>
+        <div><dt>Premine</dt><dd><span>0</span> <small></small></dd></div>
+        <div><dt>Halving</dt><dd><span>~4</span> <small>years</small></dd></div>
+      </dl>
+      <p class="stats-note">Private and public payments share one 8 MB block.</p>
+      <a class="more-link" href="/tokenomics/">More about tokenomics →</a>
+    </div>
+    <figure class="fig">
+      <div class="stage" data-stage aria-hidden="true"></div>
+    </figure>
+  </section>
+
+  <section class="end" id="join" data-part data-scene="6">
+    <div class="end-logo" data-stage aria-hidden="true"></div>
+    <div class="end-copy" data-calm>
+      <p class="end-line">Run a node. Mine. Keep your payments private.</p>
+      <div class="buttons">
+        <span class="btn primary lg soon" aria-disabled="true">App coming soon</span>
+        <a class="btn lg" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="fine">Testnet coins have no value. No coin is for sale.</p>
+    </div>
+  </section>
+  </div></div>
+</Base>
+
+<script>
+  import "../scripts/home";
+</script>

@@ -1,0 +1,18 @@
+---
+import { render } from "astro:content";
+import DocsShell from "../../components/DocsShell.astro";
+import { docHtml, orderedDocs } from "../../lib/docs";
+
+export async function getStaticPaths() {
+  const docs = await orderedDocs();
+  return docs.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { headings } = await render(entry);
+---
+
+<DocsShell title={`${entry.data.title} | CypherCoin docs`} description={entry.data.description} currentId={entry.id} headings={headings}>
+  <p class="kicker">{entry.data.section}</p>
+  <h1 class="docs-title">{entry.data.title}</h1>
+  <div class="doc"><Fragment set:html={docHtml(entry.rendered?.html ?? "")} /></div>
+</DocsShell>

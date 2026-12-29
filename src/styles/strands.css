@@ -1,0 +1,10 @@
+/* The strand field (scripts/strands): one fixed canvas behind the whole page. */
+.strands { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; background: #000; }
+/* Touch, on a page with figures: each figure has its own canvas, which scrolls
+   with the page. The fixed canvas is off. */
+.strands.off { display: none; }
+.strand-host { position: relative; }
+.strand-fig { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; z-index: -1; pointer-events: none; display: block; }
+.strand-fig.whole { top: 0; height: 100%; }
+/* Touch: the canvas keeps one height while the browser bar comes and goes. */
+@media (pointer: coarse) { .strands { bottom: auto; height: 100vh; height: 100lvh; } }

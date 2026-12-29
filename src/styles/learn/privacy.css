@@ -1,0 +1,68 @@
+/* Private: two payments side by side, the bytes of an address, the lines that
+   a key opens, and the way of a payment through the network. */
+.pay-view { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: clamp(1.4rem, 4vh, 3.2rem); }
+.pay-copy { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1rem clamp(3rem, 7vw, 8rem); align-items: end; }
+.pay-copy h2 { margin: 0; font-size: clamp(1.75rem, min(4.2vw, 7vh), 3.9rem); }
+.pay { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(3rem, 7vw, 8rem); }
+.pay h3 { margin: 0 0 0.9rem; font-family: var(--mono); font-size: 0.95rem; font-weight: 500; letter-spacing: 0.02em; color: var(--soft); }
+.private h3 { color: var(--accent); }
+.pay dl { margin: 0; }
+.pay dl > div { padding: clamp(0.45rem, 1.3vh, 0.9rem) 0; background: linear-gradient(90deg, var(--line), rgba(120, 255, 190, 0.03)) top / 100% 1px no-repeat; }
+.pay dt { font-family: var(--mono); font-size: 0.82rem; color: #8fb9a3; }
+.pay dd { margin: 0; display: flex; justify-content: space-between; align-items: end; gap: 1rem; font-family: var(--mono); }
+.pay .val { font-size: clamp(1.15rem, min(2.1vw, 3.4vh), 2rem); line-height: 1.35; letter-spacing: -0.03em; color: var(--bright); white-space: nowrap; }
+.mark { margin-left: auto; font-size: 0.85rem; color: #8fb9a3; }
+.mark.hid { color: var(--accent); }
+.private [data-open] .mark { color: var(--bright); }
+.learn .proof { margin: 0.9rem 0 0; font-family: var(--mono); font-size: 0.95rem; color: var(--accent); }
+.proof-line { display: block; height: 2px; margin-bottom: 0.7rem; background: linear-gradient(90deg, #d9ffe9, var(--accent)); box-shadow: 0 0 18px 2px rgba(0, 255, 136, 0.55); }
+.pay-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; min-height: 4.6rem; margin-top: 0.6rem; }
+.pay-key .btn { font-family: var(--sans); font-weight: 600; background: rgba(0, 0, 0, 0.6); border-color: rgba(0, 255, 136, 0.55); }
+.pay-key .btn[aria-pressed="true"] { background: rgba(0, 255, 136, 0.14); border-color: var(--accent); }
+.learn .pay-key p { flex: 1 1 14rem; margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.learn .pay-note { margin: 1.4rem 0 0; }
+/* Without motion the private values are not there: only the word hidden. */
+.private [data-row]:not([data-open]) .val { display: none; }
+.private [data-row] dd { min-height: calc(clamp(1.15rem, min(2.1vw, 3.4vh), 2rem) * 1.35); }
+@media (prefers-reduced-motion: no-preference) { html.js .private [data-row]:not([data-open]) .val { display: inline; } }
+
+.pay .again { position: static; margin-left: -1rem; transform: none; }
+.pay .again[hidden] { display: block; visibility: hidden; }
+.net-fig { margin: 0; width: 100%; }
+.net-fig canvas { display: block; width: 100%; height: min(58vh, 34rem); }
+
+.learn .share { padding-top: clamp(5rem, 15vh, 10rem); padding-bottom: clamp(5rem, 15vh, 10rem); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem clamp(3rem, 7vw, 8rem); margin-top: clamp(3rem, 9vh, 5.5rem); }
+.pair svg { display: block; width: 100%; height: clamp(9rem, 24vh, 14rem); overflow: visible; }
+.pair line { stroke: rgba(130, 220, 175, 0.3); stroke-width: 1; stroke-dasharray: 1 6; vector-effect: non-scaling-stroke; }
+.pair line.open { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: none; transform-origin: 0 0; transition: transform 1.6s var(--ease) 0.2s; }
+html.js .pair > :not([data-in]) line.open { transform: scaleX(0); }
+.pair h3 { margin: 2rem 0 0.9rem; font-size: clamp(1.6rem, 2.8vw, 2.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; }
+.limits .rows { margin-top: clamp(2.5rem, 7vh, 4.5rem); }
+
+@media (max-width: 900px) {
+  .pay-view { gap: 1rem; }
+  .pay-copy, .pair { grid-template-columns: minmax(0, 1fr); }
+  .net-fig canvas { height: 44vh; }
+}
+@media (max-width: 700px) {
+  /* Two narrow columns: the word visible or hidden stands beside the name. */
+  .pay dl > div { position: relative; padding: 0.4rem 0; }
+  .pay-view { gap: 0.7rem; }
+  .pay { gap: 1rem 1.25rem; }
+  .pay h3 { font-size: 0.875rem; margin-bottom: 0.5rem; }
+  .pay dt { font-size: 0.8125rem; }
+  .pay .val { font-size: min(1rem, 4.1vw); }
+  .mark { position: absolute; top: 0.5rem; right: 0; font-size: 0.8125rem; line-height: 1.4; }
+  .private [data-row] dd { min-height: calc(min(1rem, 4.1vw) * 1.35); }
+  .learn .proof { font-size: 0.8125rem; line-height: 1.5; }
+  .pay-key { min-height: 7.6rem; align-content: start; margin-top: 0.3rem; }
+  .pay-key .btn { padding: 0.7rem 0.6rem; width: 100%; font-size: 0.875rem; white-space: nowrap; letter-spacing: -0.01em; }
+  .learn .pay-key p { flex-basis: 100%; font-size: 0.875rem; }
+  .learn .pay-note { font-size: 0.8125rem; line-height: 1.45; }
+  .pay-copy p { font-size: 1rem; line-height: 1.5; }
+  .pay-copy h2 { font-size: 1.6rem; }
+  .pay-copy .lbl { margin-bottom: 0.4rem; }
+  .learn .proof { margin-top: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pair line.open { transition: none; } html.js .pair > :not([data-in]) line.open { transform: none; } }

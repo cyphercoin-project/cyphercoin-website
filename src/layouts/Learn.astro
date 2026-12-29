@@ -1,0 +1,47 @@
+---
+// The frame of the five Learn pages: the moving strands, a headline with the
+// formation of the topic, the parts of the page, and the link to the next topic.
+import Base, { TOPICS } from "./Base.astro";
+import "../styles/strands.css";
+import "../styles/learn/frame.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The key of the topic in the Learn menu. */
+  active: string;
+  headline: string;
+}
+const { title, description, active, headline } = Astro.props;
+
+// The strand formation of each topic (scripts/strands/render.ts), the same as on the home page.
+const SCENE: Record<string, number> = { Quantum: 2, Privacy: 1, "Crypto agility": 3, Mining: 4, Tokenomics: 5 };
+const at = TOPICS.findIndex(([, , , key]) => key === active);
+if (at < 0) throw new Error(`learn: unknown topic "${active}"`);
+const [href, label, desc, key] = TOPICS[at + 1] ?? ["/roadmap/", "Roadmap", "See what is done, what we build now and what comes next.", ""];
+---
+
+<Base plain title={title} description={description} active={active}>
+  <canvas class="strands learn-field" data-strands data-share="0.8" aria-hidden="true"></canvas>
+
+  <div class="learn">
+    <header class="learn-head" data-scene={SCENE[active]} data-bright>
+      <div class="head-copy" data-calm>
+        <span class="lbl">{TOPICS[at][1]}</span>
+        <h1>{headline}</h1>
+        <p><slot name="lead" /></p>
+      </div>
+      <div class="head-stage" data-stage aria-hidden="true"></div>
+    </header>
+
+    <slot />
+
+    <nav class="learn-next" aria-label="Next topic" data-scene={SCENE[key] ?? 0} data-bright>
+      <div class="next-copy" data-calm>
+        <span class="lbl">Next</span>
+        <a href={href}><strong>{label} <span aria-hidden="true">→</span></strong><span>{desc}</span></a>
+      </div>
+      <div class="next-stage" data-stage aria-hidden="true"></div>
+    </nav>
+  </div>
+</Base>

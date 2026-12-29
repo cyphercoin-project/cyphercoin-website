@@ -1,0 +1,16 @@
+# CypherCoin security contact (RFC 9116).
+# Served at https://<domain>/.well-known/security.txt
+
+# Report privately through GitHub private vulnerability reporting on the
+# CypherCoin repository. This opens an advisory visible only to the reporter
+# and the maintainers; no email address is used or monitored.
+Contact: https://github.com/cyphercoin-project/cyphercoin/security/advisories/new
+
+Policy: https://github.com/cyphercoin-project/cyphercoin/blob/main/SECURITY.md
+Acknowledgments: https://github.com/cyphercoin-project/cyphercoin/blob/main/SECURITY.md
+Preferred-Languages: en
+Expires: 2027-12-18T00:00:00.000Z
+
+Canonical: https://cyphercoin.network/.well-known/security.txt
+
+# Refresh Expires whenever this file is revisited (at most a year ahead).

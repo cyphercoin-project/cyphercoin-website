@@ -1,0 +1,20 @@
+# Single-package repo: empty list, just here so pnpm reads the settings below.
+packages: []
+
+# pnpm 11 renamed onlyBuiltDependencies -> allowBuilds (a map). Allow the
+# native deps Astro needs to run their install scripts: esbuild downloads
+# its platform binary, sharp builds image-optimization bindings.
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# Force Astro's build-time dependencies onto patched releases (pnpm audit).
+# None of them ship to visitors: the site is static HTML, CSS and one script.
+overrides:
+  sharp: ">=0.35.5"
+  undici: ">=8.12.2"
+  http-cache-semantics: ">=4.3.0"
+  smol-toml: ">=1.9.0"
+  source-map-js: ">=1.2.2"
+  css-what: ">=8.1.0"
+  domutils: ">=4.0.3"

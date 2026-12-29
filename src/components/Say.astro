@@ -1,0 +1,37 @@
+---
+// A part of a Learn page with text only: the headline on the left, the words
+// on the right. With staged, the strands draw their formation beside the text.
+interface Props {
+  id: string;
+  /** The label above the headline. */
+  label: string;
+  title: string;
+  /** The strand formation behind the part (scripts/strands/render.ts). */
+  scene: number;
+  staged?: boolean;
+  /** The drawing is on the left. */
+  flip?: boolean;
+}
+const { id, label, title, scene, staged = false, flip = false } = Astro.props;
+---
+
+{staged ? (
+  <section class:list={["say", "staged", { flip }]} id={id} data-part data-scene={scene} data-bright>
+    <div class="words" data-calm>
+      <span class="lbl">{label}</span>
+      <h2>{title}</h2>
+      <slot />
+    </div>
+    <div class="say-stage" data-stage aria-hidden="true"></div>
+  </section>
+) : (
+  <section class="say" id={id} data-part data-scene={scene} data-full>
+    <div class="say-in" data-calm>
+      <div class="words">
+        <span class="lbl">{label}</span>
+        <h2>{title}</h2>
+      </div>
+      <div class="words"><slot /></div>
+    </div>
+  </section>
+)}

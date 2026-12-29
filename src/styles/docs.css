@@ -1,0 +1,100 @@
+/* Documentation: sidebar, page, "On this page". Loaded by DocsShell only. */
+.docs {
+  max-width: 90rem; margin: 0 auto; padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 3rem; align-items: start;
+}
+.docs-side, .docs-toc { position: sticky; top: calc(var(--hdr) + 1.5rem); max-height: calc(100vh - var(--hdr) - 3rem); overflow-y: auto; font-size: 0.92rem; scrollbar-color: transparent transparent; }
+/* The bar of a side column shows only while the column is in use. */
+.docs-side:is(:hover, :focus-within), .docs-toc:is(:hover, :focus-within) { scrollbar-color: #1d5a3f transparent; }
+.docs-toc { display: none; }
+@media (min-width: 1200px) {
+  .docs { grid-template-columns: 250px minmax(0, 1fr) 210px; }
+  .docs-toc { display: block; }
+}
+.docs nav { display: block; max-width: none; margin: 0; padding: 0; width: auto; }
+.docs .docs-pager { display: grid; gap: 1rem; align-items: stretch; margin-top: 3.5rem; padding-top: 1.5rem; }
+.docs-menu > summary { display: none; }
+.docs-side nav a, .docs-toc a { display: block; padding: 0.3rem 0.7rem; color: #b5cfc0; border-left: 1px solid rgba(120, 255, 190, 0.12); }
+.docs-side nav a:hover, .docs-toc a:hover { color: #fff; text-decoration: none; border-left-color: rgba(0, 255, 136, 0.5); }
+.docs-side nav a[aria-current], .docs-toc a.cur { color: var(--accent); border-left-color: var(--accent); }
+.docs-group { margin-top: 1.4rem; }
+.docs-group-h { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0 0 0.5rem 0.7rem; line-height: 1.4; }
+.docs-toc .d3 { padding-left: 1.5rem; font-size: 0.86rem; }
+.docs-home { margin-top: 0.2rem; }
+
+.docs-search { margin-bottom: 1rem; }
+.docs-search input {
+  width: 100%; font: inherit; font-size: 0.92rem; color: var(--text); background: rgba(0, 24, 14, 0.6);
+  border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.8rem;
+}
+.docs-search input:focus { outline: none; border-color: var(--accent); }
+.docs-results { list-style: none; margin: 0.4rem 0 0; padding: 0.3rem; background: rgba(3, 12, 8, 0.95); border: 1px solid var(--border); border-radius: 10px; }
+.docs-results[hidden] { display: none; }
+/* Keeps the place of the search box until the script shows it. */
+html.js .docs-search[hidden] { display: block; visibility: hidden; }
+.docs-results a { display: grid; padding: 0.4rem 0.6rem; border-radius: 8px; color: var(--text); }
+.docs-results a:hover, .docs-results a:focus-visible { background: rgba(0, 255, 136, 0.08); text-decoration: none; }
+.docs-results span { color: var(--muted); font-size: 0.78rem; }
+.docs-results .none { padding: 0.4rem 0.6rem; color: var(--muted); }
+
+.docs-main { min-width: 0; max-width: 46rem; }
+.docs-title { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0.3rem 0 1.2rem; line-height: 1.1; }
+.doc-lead { color: var(--muted); font-size: 1.08rem; }
+.doc h2 { font-size: 1.5rem; margin: 2.4rem 0 0.6rem; padding-top: 1.4rem; border-top: 1px solid rgba(120, 255, 190, 0.1); scroll-margin-top: calc(var(--hdr) + 1rem); }
+.doc h3 { scroll-margin-top: calc(var(--hdr) + 1rem); }
+.doc p, .doc li { color: #b5cfc0; }
+.doc strong { color: var(--text); }
+.doc ul, .doc ol { padding-left: 1.3rem; }
+.doc li { margin: 0.25rem 0; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0; display: block; overflow-x: auto; }
+.doc th, .doc td { text-align: left; padding: 0.5rem 0.8rem; border-bottom: 1px solid rgba(120, 255, 190, 0.12); vertical-align: top; }
+.doc th { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.doc td { color: #b5cfc0; }
+/* One word of inline code, such as an option name, stays on one line. */
+.docs .doc :not(pre) > code { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.doc pre { overflow-x: auto; }
+.doc blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 2px solid var(--warn); color: #b5cfc0; }
+
+.docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(120, 255, 190, 0.1); }
+.docs-pager a { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 12px; color: var(--text); }
+.docs-pager a:hover { border-color: var(--accent); text-decoration: none; }
+.docs-pager a span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.docs-pager .next { text-align: right; grid-column: 2; }
+.docs-pager .prev { grid-column: 1; }
+
+.docs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-top: 2rem; max-width: 60rem; }
+.docs-card { border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.2rem; background: rgba(0, 24, 14, 0.35); }
+.docs-card h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+.docs-card ul { list-style: none; margin: 0; padding: 0; }
+.docs-card li { padding: 0.15rem 0; }
+
+@media (max-width: 900px) {
+  .docs { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.5rem; }
+  .docs-side { position: static; max-height: none; overflow: visible; }
+  .docs-menu > summary { display: block; cursor: pointer; list-style: none; padding: 0.6rem 0.9rem; border: 1px solid var(--border); border-radius: 10px; font-family: var(--mono); font-size: 0.85rem; }
+  .docs-menu > summary::-webkit-details-marker { display: none; }
+  .docs-menu[open] > summary { margin-bottom: 1rem; }
+  /* The menu starts closed here; the script removes the open state of the wide layout. */
+  html.js .docs-menu:not([data-ready]) > :not(summary) { display: none; }
+  .docs-menu > summary, .docs-side nav a, .docs-results a { min-height: 44px; font-size: 1rem; }
+  .docs-menu > summary { display: flex; align-items: center; justify-content: space-between; }
+  .docs-menu > summary::after { content: ""; width: 7px; height: 7px; margin-right: 0.3rem; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: translateY(-2px) rotate(45deg); }
+  .docs-menu[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+  .docs-side nav a { display: flex; align-items: center; }
+  .docs-search input { font-size: 1rem; min-height: 44px; }
+  .docs-card li { padding: 0; }
+  .docs-card a { display: flex; align-items: center; min-height: 44px; }
+}
+@media (pointer: coarse) { .docs-side nav a, .docs-toc a { padding-top: 0.65rem; padding-bottom: 0.65rem; } }
+/* Phones: a table becomes one block for each row, with the column name above each value when there are three or more. */
+@media (max-width: 600px) {
+  .docs-group-h, .docs-pager a span, .docs-results span { font-size: 0.8125rem; }
+  .doc table { font-size: 1rem; overflow-x: visible; }
+  .doc tbody, .doc tr, .doc td { display: block; }
+  .doc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc tr { padding: 0.7rem 0; border-bottom: 1px solid rgba(120, 255, 190, 0.12); }
+  .doc td { padding: 0.1rem 0; border: 0; }
+  .doc td:first-child { color: var(--text); font-weight: 500; }
+  .doc table[data-wide] td + td::before { content: attr(data-label); display: block; margin-top: 0.3rem; font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
+  .doc .w { display: inline-block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+}

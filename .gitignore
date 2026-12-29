@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Local code-index cache (codegraph.db); not project source.
+.codegraph/
+
+# Track CLAUDE.md but keep local Claude Code settings out of git
+.claude/*
+
+# Operator-private notes (never committed)
+.claude/CLAUDE.md
+CLAUDE.md
+
+screenshots-redesign/

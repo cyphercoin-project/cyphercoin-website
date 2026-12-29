@@ -1,0 +1,23 @@
+---
+import DocsShell from "../../components/DocsShell.astro";
+import { orderedDocs, groupDocs, docUrl } from "../../lib/docs";
+const groups = groupDocs(await orderedDocs());
+---
+
+<DocsShell title="Docs | CypherCoin" description="Guides for CypherCoin users, miners, node operators and developers.">
+  <p class="kicker">docs</p>
+  <h1 class="docs-title">CypherCoin docs</h1>
+  <p class="doc-lead">Guides for users, miners, node operators and developers.</p>
+  <div class="docs-cards">
+    {groups.map((g) => (
+      <div class="docs-card">
+        <h2>{g.section}</h2>
+        <ul>
+          {g.pages.map((p) => (
+            <li><a href={docUrl(p)}>{p.data.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</DocsShell>

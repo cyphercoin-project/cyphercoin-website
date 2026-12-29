@@ -1,0 +1,108 @@
+/* The frame of the Learn pages: large calm headlines in black space, the
+   moving strands behind them, and acts with a drawing that plays one time.
+   Each page adds its own drawing in its own file. */
+.learn { overflow-x: clip; --side: clamp(1.25rem, 4vw, 2.5rem); --line: rgba(120, 255, 190, 0.18); --soft: #b5cfc0; --bright: #eafff3; }
+.learn section, .learn-head, .learn-next { position: relative; width: 100%; max-width: 90rem; margin: 0 auto; padding: 0 var(--side); border: 0; scroll-margin-top: 0; }
+.learn h1, .learn h2, .learn h3 { color: var(--bright); text-wrap: balance; }
+.learn h2 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.9rem); line-height: 1.06; letter-spacing: -0.035em; }
+.learn p, .learn li { color: var(--soft); font-size: clamp(1.05rem, 1.25vw, 1.22rem); line-height: 1.7; text-wrap: pretty; }
+.learn p { margin: 0 0 1.2rem; }
+.learn p:last-child { margin-bottom: 0; }
+.learn p strong, .learn li strong { color: var(--bright); font-weight: 600; }
+.learn .lbl { margin-bottom: 1.3rem; }
+.learn .aside { font-size: 0.95rem; color: #8fb9a3; }
+
+/* The field: bright where the page has space, quiet behind text, almost dark behind a drawing. */
+.learn-field { opacity: 0.28; transition: opacity 1.2s var(--ease); }
+.learn-field[data-open] { opacity: 1; }
+/* The words of the footer stand on the field, so it gets quiet there. */
+html[data-foot] .learn-field[data-open] { opacity: 0.35; }
+.learn-field[data-dim] { opacity: 0.1; }
+
+/* Headline. */
+.learn-head { min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); display: grid; align-items: center; padding-bottom: calc(var(--hdr) * 0.8); }
+.head-copy { grid-area: 1 / 1; position: relative; z-index: 1; width: fit-content; max-width: min(100%, 46rem); }
+.learn-head h1 { margin: 0 0 1.6rem; font-weight: 650; font-size: clamp(2.6rem, 6.4vw, 5.9rem); line-height: 1; letter-spacing: -0.045em; }
+.learn-head p { max-width: 33rem; font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.6; }
+.head-stage { grid-area: 1 / 1; justify-self: end; width: 56%; height: min(80vh, 46rem); }
+
+/* A part with text: the headline on the left, the words on the right. */
+.learn .say { padding-top: clamp(5rem, 17vh, 11rem); padding-bottom: clamp(5rem, 17vh, 11rem); }
+.say-in, .staged { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.6rem clamp(3rem, 7vw, 8rem); }
+.say-in .words + .words { padding-top: 2.9rem; }
+/* The same with an empty stage where the strands draw. */
+.learn .say.staged { align-items: center; min-height: 86vh; min-height: 86svh; }
+.staged h2 { margin-bottom: 1.6rem; }
+.say-stage { width: 100%; height: min(62vh, 38rem); }
+.staged.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.staged.flip .words { order: 2; }
+
+/* Rows of facts: a large word on the left, one or two sentences on the right. */
+.learn .rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0.5rem clamp(3rem, 7vw, 8rem); align-items: baseline; padding: clamp(1.6rem, 4vh, 2.6rem) 0; background: linear-gradient(90deg, var(--line), rgba(120, 255, 190, 0.03)) top / 100% 1px no-repeat; }
+.rows h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.rows p { margin: 0; }
+.learn section.after { padding-bottom: clamp(5rem, 15vh, 10rem); }
+
+/* An act: one view high, the words on one side and the drawing on the other. */
+.act-view { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 6rem); align-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--hdr) + 1.5rem) 0 3.5rem; }
+.act-copy { position: relative; z-index: 1; }
+.act-copy h2 { margin-bottom: 1.8rem; }
+.act-copy p { max-width: 34rem; }
+.act-stage { position: relative; width: 100%; height: min(72vh, 46rem); }
+.act-board { position: absolute; inset: 0 auto 0 50%; width: 100vw; height: 100%; margin-left: -50vw; pointer-events: none; }
+html:not(.js) .learn canvas { display: none; }
+/* The end picture of a canvas for a page without JavaScript. */
+.end-picture { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* The name of the thing in the drawing. */
+.act-tag { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; display: grid; text-align: center; font-family: var(--mono); }
+.learn .act-tag { font-size: 0.9rem; line-height: 1.5; color: var(--soft); }
+.act-tag strong { display: block; }
+.act-tag [data-tag] { grid-area: 1 / 1; transition: opacity 0.5s ease; }
+.act-tag [data-tag]:not([data-on]) { opacity: 0; }
+.again { position: absolute; z-index: 2; left: 50%; bottom: -3.1rem; transform: translateX(-50%); padding: 0.5rem 1rem; border: 0; background: none; color: #8fb9a3; font-family: var(--mono); font-size: 0.875rem; cursor: pointer; }
+.again:hover { color: var(--accent); }
+.again[hidden] { display: none; }
+
+/* The words come in softly. They can be read from the start. */
+.learn [data-part] .words, .learn [data-part] > h2, .learn .rows > [data-part] > * { transition: transform 0.9s var(--ease); }
+html.js .learn [data-part]:not([data-in]) .words, html.js .learn [data-part]:not([data-in]) > h2, html.js .learn .rows > [data-part]:not([data-in]) > * { transform: translateY(18px); }
+
+/* The next topic. */
+.learn-next { max-width: 90rem; min-height: 78vh; min-height: 78svh; display: grid; align-items: center; }
+.next-copy { grid-area: 1 / 1; position: relative; z-index: 1; width: fit-content; max-width: min(100%, 36rem); }
+.next-copy a { display: block; color: var(--soft); font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
+.next-copy a strong { display: block; margin-bottom: 0.8rem; color: var(--bright); font-weight: 650; font-size: clamp(2.2rem, 5.4vw, 4.9rem); line-height: 1.05; letter-spacing: -0.04em; transition: color 0.4s var(--ease); }
+.next-copy a strong span { display: inline-block; color: var(--accent); transition: transform 0.5s var(--ease); }
+.next-copy a:hover { text-decoration: none; }
+.next-copy a:hover strong { color: var(--accent); }
+.next-copy a:hover strong span { transform: translateX(0.18em); }
+.next-stage { grid-area: 1 / 1; justify-self: end; width: 52%; height: min(66vh, 40rem); }
+
+@media (max-width: 900px) {
+  .learn h2 { font-size: clamp(2rem, 8.4vw, 3rem); }
+  .learn-head { align-content: center; padding-bottom: 2rem; }
+  .head-copy { grid-area: auto; }
+  .head-stage { grid-area: auto; width: 100%; height: 38vh; height: 38svh; }
+  .say-in, .staged, .staged.flip, .rows > li { grid-template-columns: minmax(0, 1fr); }
+  .learn .say { padding-top: 5rem; padding-bottom: 5rem; }
+  .say-in .words + .words { padding-top: 0; }
+  .learn .say.staged { min-height: 0; }
+  .staged.flip .words { order: 0; }
+  .say-stage { height: 40vh; height: 40svh; }
+  .act-view { grid-template-columns: minmax(0, 1fr); gap: 2rem; align-content: center; }
+  .act-stage { height: 44vh; height: 44svh; }
+  .act-copy h2 { margin-bottom: 1rem; }
+  .learn-next { align-content: center; padding-bottom: 3rem; }
+  .next-stage { grid-area: auto; width: 100%; height: 34vh; height: 34svh; }
+}
+/* A low window: the drawing is not above the text but beside it. */
+@media (max-width: 900px) and (max-height: 539px) and (orientation: landscape) {
+  .act-view { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .act-stage { height: 80vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn-field, .learn [data-part] .words, .learn [data-part] > h2, .learn .rows > [data-part] > *, .next-copy a strong, .next-copy a strong span { transition: none; }
+  html.js .learn [data-part]:not([data-in]) .words, html.js .learn [data-part]:not([data-in]) > h2, html.js .learn .rows > [data-part]:not([data-in]) > * { transform: none; }
+}

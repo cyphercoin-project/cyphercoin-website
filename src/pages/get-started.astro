@@ -1,0 +1,82 @@
+---
+import Base, { GITHUB } from "../layouts/Base.astro";
+---
+
+<Base
+  title="Get started | CypherCoin"
+  description="Install the CypherCoin desktop app, write down your recovery words, get test coins and make a private payment."
+  active="Get started"
+>
+  <div class="page page-header" data-live-field>
+    <span class="kicker">get started</span>
+    <h1 data-decrypt>Your first private payment.</h1>
+    <p class="tagline">
+      Five steps on the public testnet. Testnet coins have no value.
+    </p>
+  </div>
+  <section>
+    <span class="kicker">01 the app</span>
+    <h2>With the desktop app</h2>
+    <p class="callout">
+      <strong>Not open yet.</strong> The app and the public testnet are not
+      released yet.
+    </p>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">01</span>
+        <strong>Install the app</strong> Get it from the <a href="/download/">download page</a>. <a href="/download/#verify">Check the checksum</a> before you open it. If the check fails, do not install it.
+      </li>
+      <li class="step">
+        <span class="step-n">02</span>
+        <strong>Write down your 24 recovery words</strong> The app shows them when it makes your wallet. Write them on paper and keep them offline. They are the only backup. If you lose them, nobody can get your coins back, including us.
+      </li>
+      <li class="step">
+        <span class="step-n">03</span>
+        <strong>Get coins</strong> Open Mining and press <strong>Start mining</strong>. Or open Wallet, then Receive, and press <strong>Get test coins</strong>. See the <a href="/faucet/">faucet</a>. You can spend a mining reward after 240 blocks, about two hours.
+      </li>
+      <li class="step">
+        <span class="step-n">04</span>
+        <strong>Make a private payment</strong> Private is the default. Paste a private address, which starts with <code>ztcyph1</code> on the testnet. Enter an amount and confirm. See <a href="/privacy/">privacy</a>.
+      </li>
+      <li class="step">
+        <span class="step-n">05</span>
+        <strong>Try a swap</strong> Open Swap to trade CYPHR for <a href="/swaps/#guide">Bitcoin over Lightning</a>.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="kicker">02 the command line</span>
+    <h2>With the command line</h2>
+    <div class="prose">
+      <p>
+        Build the <code>cyphercoin</code> program from the <a href={GITHUB} target="_blank" rel="noopener noreferrer">source</a> with <code>cargo build --release</code>. Use your own private address in the
+        fourth command. The public testnet has not started yet. A testnet chain
+        that you make today is not part of it.
+      </p>
+    </div>
+    <pre><code># Make a wallet. Write down the 24 words it shows.
+cyphercoin wallet new --network testnet
+
+# Run a node (RPC on this computer only)
+cyphercoin node --network testnet --rpc
+
+# Make a private address for mining
+cyphercoin wallet shielded-address --new
+
+# Mine to your private address
+cyphercoin mine --network testnet --wallet-address ztcyph1… --seed 127.0.0.1:17333
+
+# Check your private balance
+cyphercoin wallet shielded-balance</code></pre>
+    <p class="muted small">
+      <code>--wallet-address</code> takes a private address. For a public
+      reward, use <code>--public-reward</code> with a public address in its
+      place. Each block then shows that address.
+      <code>cyphercoin send --shielded</code> moves public coins into your
+      private balance. <code>cyphercoin send-private</code> makes a private
+      payment. <code>cyphercoin --help</code> shows all commands. To run a node
+      all the time, see <a href="/run-a-node/">Run a node</a>.
+    </p>
+  </section>
+</Base>

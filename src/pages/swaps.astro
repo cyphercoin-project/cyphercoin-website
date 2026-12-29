@@ -1,0 +1,163 @@
+---
+import Base, { GITHUB } from "../layouts/Base.astro";
+---
+
+<Base
+  title="Swaps | CypherCoin"
+  description="Swap CYPHR for Bitcoin over Lightning without an exchange. How a swap works, how to run a swap bot, and why the Bitcoin side is not quantum safe."
+  active=""
+>
+  <div class="page page-header" data-live-field>
+    <span class="kicker">swaps</span>
+    <h1 data-decrypt>Swap without an exchange.</h1>
+    <p class="tagline">
+      Trade CYPHR for Bitcoin over Lightning. No company is in the middle.
+    </p>
+  </div>
+
+  <section>
+    <span class="kicker">01 offers</span>
+    <h2>Offers come from swap bots</h2>
+    <div class="prose">
+      <p>
+        Anyone can run a <strong>swap bot</strong>. Each bot sets its own
+        prices. The project will run one swap bot. It steps back to a reserve when at
+        least 3 other bots serve. The project takes no swap fee. Offers move
+        through the CypherCoin network. Each offer needs coins on the chain, so
+        many false offers are expensive.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">02 how it works</span>
+    <h2>A swap in four steps</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n">01</span>
+        <strong>A secret and its hash</strong> One side makes a secret and shows its hash. Nobody can find the secret from the hash.
+      </li>
+      <li class="step">
+        <span class="step-n">02</span>
+        <strong>Both sides lock coins</strong> Only a person who shows the secret can claim the coins. This is a <strong>hash lock</strong>. Both locks use the same hash.
+      </li>
+      <li class="step">
+        <span class="step-n">03</span>
+        <strong>The claim shows the secret</strong> One side claims, and the secret becomes public. The other side then uses it to claim too.
+      </li>
+      <li class="step">
+        <span class="step-n">04</span>
+        <strong>Time limits protect you</strong> If one side stops, each side gets its own coins back after a time limit.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="kicker">03 quantum</span>
+    <h2>The Bitcoin side is not quantum safe</h2>
+    <p class="callout">
+      <strong>Know this.</strong> Bitcoin uses elliptic curve keys
+      (secp256k1). A large quantum computer can break them. The CypherCoin side
+      uses signatures that are made to resist quantum computers. Swap only the amount that you can risk on
+      Bitcoin.
+    </p>
+  </section>
+
+  <section id="guide">
+    <span class="kicker">04 make a swap</span>
+    <h2>Buy or sell CYPHR with Lightning</h2>
+    <div class="prose">
+      <p class="callout">
+        <strong>Not open yet.</strong> The app has no release yet, and the public
+        testnet has not started.
+      </p>
+      <p>You need a Lightning wallet and your CypherCoin wallet.</p>
+      <h3>Buy in the desktop app</h3>
+      <ol>
+        <li>Open the <strong>Swap</strong> screen and choose buy.</li>
+        <li>Enter the amount of CYPHR. The app shows the best offer.</li>
+        <li>Confirm. The app shows a Lightning invoice.</li>
+        <li>Pay the invoice from your Lightning wallet.</li>
+        <li>Keep the app open until the swap ends.</li>
+      </ol>
+      <h3>Sell in the desktop app</h3>
+      <ol>
+        <li>Open the <strong>Swap</strong> screen and choose sell.</li>
+        <li>Enter the amount of CYPHR. The app shows the best offer.</li>
+        <li>In your Lightning wallet, make an invoice for exactly the amount in the offer.</li>
+        <li>Paste the invoice into the app and confirm. The app locks your CYPHR. The bot must pay your invoice to take it.</li>
+        <li>Keep the app open until the swap ends.</li>
+      </ol>
+      <p>The wallet saves each step. After a restart, it continues open swaps.</p>
+      <h3>With the command line</h3>
+    </div>
+    <pre><code>cyphercoin swap offers [--side buy|sell]
+cyphercoin swap buy  --lightning --amount &lt;units&gt; --quote
+cyphercoin swap buy  --lightning --amount &lt;units&gt; [--offer &lt;id&gt;]
+cyphercoin swap sell --lightning --amount &lt;units&gt; --quote
+cyphercoin swap sell --lightning --amount &lt;units&gt; --invoice &lt;bolt11&gt; [--offer &lt;id&gt;]
+cyphercoin swap progress     # continue every open swap</code></pre>
+    <p class="muted small">
+      Amounts are in base units. 1 CYPHR is 1,000,000,000 units. <code>--quote</code> only shows the price. <code>--side buy</code> lists
+      bots that sell CYPHR. <code>--side sell</code> lists bots that buy it.
+      The program connects to bots through Tor (<code>--tor-proxy</code>,
+      default <code>127.0.0.1:9050</code>). A command runs until the swap ends,
+      unless you add <code>--once</code>.
+    </p>
+  </section>
+
+  <section>
+    <span class="kicker">05 refunds</span>
+    <h2>If one side stops</h2>
+    <div class="prose">
+      <p>
+        Both locks have a time limit. When you buy, the lock on CypherCoin is at
+        least three hours. When you sell, it is at least eight hours, and
+        often about one day. A refund returns your coins, minus the network fee.
+      </p>
+      <ul>
+        <li><strong>You buy and the bot does not lock CYPHR.</strong> Your Lightning payment comes back when its time limit ends.</li>
+        <li><strong>You sell and the bot does not pay.</strong> The app refunds your CYPHR after the time limit. The app must be open. On the command line, run <code>swap progress</code>.</li>
+        <li><strong>You claim.</strong> A block must include your claim before the time limit. Do not close the app during a claim.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">06 where the coins go</span>
+    <h2>Your coins become private</h2>
+    <p>
+      The wallet uses a new address for each swap. After the claim, it moves the
+      coins into your private balance. To stop this, use the setting <strong>Private coins</strong> in the desktop app or <code>--no-auto-shield</code> on the command line.
+    </p>
+  </section>
+
+  <section>
+    <span class="kicker">07 run a bot</span>
+    <h2>Run a swap bot</h2>
+    <div class="prose">
+      <p>You need these parts on one computer.</p>
+      <ul>
+        <li>A CypherCoin node. Its RPC must listen on this computer only.</li>
+        <li>A wallet with a bond of 10 CYPHR. A bot that sells CYPHR also needs its largest amount.</li>
+        <li>An LND node with channels and liquidity in both directions.</li>
+        <li>Tor, with an onion service for the bot's API.</li>
+      </ul>
+      <p>
+        You set the prices in <code>swapbot.json</code>. There is no price feed.
+        Check the file first, then start the bot.
+      </p>
+    </div>
+    <pre><code>cyphercoin-swapbot --config swapbot.json --check
+cyphercoin-swapbot --config swapbot.json</code></pre>
+    <p class="muted small">
+      The bot must stay online during a swap. Try it on a test network first.
+      The full guide is <a href={`${GITHUB}/blob/main/docs/SWAP_BOT.md`} target="_blank" rel="noopener noreferrer">docs/SWAP_BOT.md</a>.
+    </p>
+    <p class="callout">
+      <strong>Legal note.</strong> A swap bot trades coins with other people.
+      The law where you live can regulate this. Get legal advice before you run
+      a bot. This page is not legal advice.
+    </p>
+  </section>
+</Base>

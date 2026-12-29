@@ -1,0 +1,37 @@
+# Security headers, served by Cloudflare Pages / Netlify for every path.
+# CSP is strict: no inline scripts/styles (Astro bundles both to external
+# files; see astro.config.mjs inlineStylesheets: "never"). The only
+# allowed remote connection is the GitHub API for release download links.
+# The build adds the address of CypherScan to connect-src, from
+# src/lib/explorer.js. Do not write it here.
+# worker-src 'self' lets the home background render in a same-origin worker.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# Caching. Pages keep the default, which checks again on each visit.
+# File names in /_astro/ carry a hash of the content.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Give a changed font a new file name, because browsers keep it for 30 days.
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+/favicon.ico
+  Cache-Control: public, max-age=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+/logo.svg
+  Cache-Control: public, max-age=604800
+/logo-big.svg
+  Cache-Control: public, max-age=604800

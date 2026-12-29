@@ -1,0 +1,269 @@
+---
+// Shared shell: background, header, nav, footer.
+// Pages pass `title`, `description`, and `active` (nav highlight).
+import SceneField from "../components/SceneField.astro";
+import "../styles/global.css";
+import "../styles/site.css";
+import { EXPLORER_ORIGIN } from "../lib/explorer.js";
+
+// The status page asks CypherScan. Its address is empty before the testnet.
+const explorer = EXPLORER_ORIGIN && ` ${EXPLORER_ORIGIN}`;
+
+interface Props {
+  title: string;
+  description: string;
+  active?: string;
+  /** The home page draws its own scenes over a plain background. */
+  film?: boolean;
+  /** A plain background without the grid, for a page with its own field. */
+  plain?: boolean;
+}
+const { title, description, active = "", film = false, plain = false } = Astro.props;
+
+// Copyright year range: a single year until
+// the calendar rolls over, then a start-to-present range.
+const START_YEAR = 2026;
+const now = new Date().getFullYear();
+const copyrightYears = now > START_YEAR ? `${START_YEAR}-${now}` : `${START_YEAR}`;
+
+// The onion mirror is plain http. It is built with ONION_BUILD=1, which leaves
+// out upgrade-insecure-requests. Otherwise the browser asks for each script,
+// style and font over https, and the mirror has none.
+const upgrade = process.env.ONION_BUILD === "1" ? "" : "; upgrade-insecure-requests";
+
+export const GITHUB = "https://github.com/cyphercoin-project/cyphercoin";
+// The newest whitepaper: the PDF on the main branch of its repository.
+const WHITEPAPER =
+  "https://github.com/cyphercoin-project/cyphercoin-whitepaper/blob/main/WHITEPAPER.pdf";
+// Header: logo and links on the left (four links and a More menu), a
+// GitHub link and an outlined Download button on the right.
+const NAV: [string, string, boolean?][] = [
+  ["/docs/", "Docs"],
+  [WHITEPAPER, "Whitepaper", true],
+  ["/roadmap/", "Roadmap"],
+  ["/status/", "Status"],
+];
+// Learn menu: the main topics, each with its own page.
+export const TOPICS: [string, string, string, string][] = [
+  ["/quantum/", "Quantum safe", "Cryptography made to resist quantum computers.", "Quantum"],
+  ["/privacy/", "Private", "Hide the sender, the receiver and the amount.", "Privacy"],
+  ["/crypto-agility/", "Crypto agility", "New cryptography. Same address.", "Crypto agility"],
+  ["/mining/", "CypherFold and mining", "Mine with a normal computer. CypherFold is planned for the testnet.", "Mining"],
+  ["/tokenomics/", "Tokenomics", "27 million coins at most. No premine. Open source.", "Tokenomics"],
+];
+const MORE: [string, string][] = [
+  ["/faq/", "FAQ"],
+  ["/principles/", "Principles"],
+];
+// Footer columns. An empty href is a placeholder shown as "soon".
+const FOOTER: [string, [string, string][]][] = [
+  ["Product", [["/download/", "Download"], ["/get-started/", "Get started"], ["/swaps/", "Swaps"]]],
+  ["Learn", [["/docs/", "Docs"], [WHITEPAPER, "Whitepaper"], ["/faq/", "FAQ"], ["/roadmap/", "Roadmap"], ["/principles/", "Principles"]]],
+  ["Community", [[GITHUB, "GitHub"], [`${GITHUB}/discussions`, "Discussions"]]],
+  ["Security", [[`${GITHUB}/blob/main/SECURITY.md`, "Security policy"], ["/security/", "Report a vulnerability"]]],
+];
+const LEARN = ["Privacy", "Quantum", "Crypto agility", "Mining", "Tokenomics"];
+const isActive = (label: string) =>
+  label === "Learn" ? LEARN.includes(active) : label === active;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      CSP fallback. The authoritative security headers live in `public/_headers`,
+      which only Cloudflare Pages / Netlify honour — a host that ignores that
+      file (GitHub Pages, S3, plain nginx) would otherwise serve this site with
+      NO CSP at all. This meta copy keeps script/style/connect locked down
+      wherever the site is served from. It deliberately omits `frame-ancestors`
+      (ignored in meta form per spec) and cannot carry HSTS or X-Frame-Options,
+      so `_headers` remains the primary mechanism, not a duplicate.
+      Only the built site carries it: the dev server injects styles and its
+      toolbar inline, which this policy blocks, leaving a blank page.
+    -->
+    {import.meta.env.PROD && (
+      <meta
+        http-equiv="Content-Security-Policy"
+        content={`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com${explorer}; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'${upgrade}`}
+      />
+    )}
+    <meta name="referrer" content="no-referrer" />
+    <script is:inline src="/js-flag.js"></script>
+    <link rel="preload" href="/fonts/InterVariable-v2.woff2" as="font" type="font/woff2" crossorigin />
+    {film && <link rel="preload" href="/fonts/GenesisMono-v2.woff2" as="font" type="font/woff2" crossorigin />}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL("/og-image.png", Astro.url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL("/og-image.png", Astro.url)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SceneField plain={film || plain} />
+
+    <header class="site-header">
+      <nav aria-label="Main">
+        <a class="wordmark" href="/" aria-label="CypherCoin home">
+          <img class="logo" src="/logo.svg" width="28" height="28" alt="" />
+          <span>Cypher<span class="accent">Coin</span></span>
+        </a>
+        <div class="nav-links">
+          <details class="more" data-menu>
+            <summary class={isActive("Learn") ? "active" : ""}>Learn<span class="chev" aria-hidden="true"></span></summary>
+            <div class="more-panel learn-panel">
+              {TOPICS.map(([href, label, desc, key]) => (
+                <a href={href} aria-current={key === active ? "page" : undefined}>
+                  <strong>{label}</strong>
+                  <span>{desc}</span>
+                </a>
+              ))}
+            </div>
+          </details>
+          {NAV.map(([href, label, ext]) => (
+            <a
+              href={href}
+              class={isActive(label) ? "active" : ""}
+              aria-current={isActive(label) ? "page" : undefined}
+              {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>
+          ))}
+          <details class="more" data-menu>
+            <summary>More<span class="chev" aria-hidden="true"></span></summary>
+            <div class="more-panel">
+              {MORE.map(([href, label]) => (
+                <a href={href} aria-current={label === active ? "page" : undefined}>{label}</a>
+              ))}
+              {EXPLORER_ORIGIN ? <a href={EXPLORER_ORIGIN} rel="noopener noreferrer">Explorer</a> : <span class="soon" title="The explorer opens with the public testnet.">Explorer <em>soon</em></span>}
+            </div>
+          </details>
+        </div>
+        <div class="nav-right">
+          <a class="nav-gh" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="nav-dl soon" aria-disabled="true">App coming soon</span>
+        </div>
+        <details class="drawer" data-menu>
+          <summary aria-label="Menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+          <div class="drawer-panel">
+            <p class="drawer-h">Learn</p>
+            {TOPICS.map(([href, label, desc]) => (
+              <a class="sub" href={href}>{label}<span>{desc}</span></a>
+            ))}
+            {NAV.map(([href, label, ext]) => (
+              <a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>
+            ))}
+            {MORE.map(([href, label]) => (
+              <a href={href}>{label}</a>
+            ))}
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
+            {EXPLORER_ORIGIN ? <a href={EXPLORER_ORIGIN} rel="noopener noreferrer">Explorer</a> : <span class="soon">Explorer <em>soon</em></span>}
+            <span class="btn primary soon" aria-disabled="true">App coming soon</span>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="wordmark" href="/">
+            <img class="logo" src="/logo.svg" width="26" height="26" alt="" />
+            <span>Cypher<span class="accent">Coin</span></span>
+          </a>
+          <p>Private money, made to resist quantum computers.</p>
+          <p class="no-trackers"><span class="accent">//</span> No trackers, no cookies, no analytics.</p>
+        </div>
+        {FOOTER.map(([title, links]) => (
+          <div class="foot-col">
+            <h2 class="foot-h">{title}</h2>
+            {links.map(([href, label]) =>
+              href === "" ? (
+                <span class="soon">{label} <em>soon</em></span>
+              ) : href.startsWith("https://") ? (
+                <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+              ) : (
+                <a href={href}>{label}</a>
+              ),
+            )}
+          </div>
+        ))}
+      </div>
+      <p class="foot-warn">
+        CypherCoin is in development. Testnet coins have no value. There is no mainnet yet and no coin is for sale.
+      </p>
+      <div class="foot-base">
+        <span>© {copyrightYears} The CypherCoin Developers</span>
+        <span>Released under MIT OR Apache-2.0</span>
+      </div>
+    </footer>
+
+    <script>
+      import "../scripts/reveal";
+      import "../scripts/film";
+    </script>
+
+    <script>
+      // Headlines marked data-decrypt resolve from scrambled glyphs into their
+      // text once on load. The real text is in the HTML, so the page reads the
+      // same without JavaScript; screen readers get the final text at once,
+      // and reduced-motion visitors see no animation.
+      const GLYPHS = "0123456789abcdef#%&*<>/=+";
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      for (const el of document.querySelectorAll<HTMLElement>("[data-decrypt]")) {
+        if (reduced) break;
+        const parts: { node: Text; text: string }[] = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode as Text;
+          parts.push({ node, text: node.data });
+        }
+        const total = parts.reduce((n, p) => n + p.text.length, 0);
+        if (total === 0) continue;
+        el.setAttribute("aria-label", (el.textContent ?? "").replace(/\s+/g, " ").trim());
+        // Other glyphs have other widths: hold the height so nothing below moves.
+        el.style.height = `${el.offsetHeight}px`;
+        el.style.overflow = "clip";
+        const started = performance.now();
+        const DURATION_MS = 900;
+        let done = false;
+        const finish = () => {
+          done = true;
+          for (const { node, text } of parts) node.data = text;
+          el.removeAttribute("aria-label");
+          el.style.height = el.style.overflow = "";
+        };
+        // Some renderers (link previews, screenshot tools) stop animation
+        // frames; the real text must come back regardless.
+        setTimeout(() => done || finish(), DURATION_MS + 400);
+        const tick = (now: number) => {
+          if (done) return;
+          const t = Math.min(1, (now - started) / DURATION_MS);
+          const shown = Math.floor(t * total);
+          let i = 0;
+          for (const { node, text } of parts) {
+            let out = "";
+            for (const ch of text) {
+              out += i < shown || ch.trim() === "" ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+              i++;
+            }
+            node.data = out;
+          }
+          if (t < 1) requestAnimationFrame(tick);
+          else finish();
+        };
+        requestAnimationFrame(tick);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Download | CypherCoin"
+  description="CypherCoin desktop for macOS, Windows and Linux. Wallet, miner and full node in one app. How to check a download and how updates work."
+  active="Download"
+>
+  <div class="page page-header" data-live-field>
+    <span class="kicker">download</span>
+    <h1 data-decrypt>Get the app.</h1>
+    <p class="tagline">
+      A wallet, a miner and a full node in one app. Check it before you
+      install it.
+    </p>
+  </div>
+
+  <section>
+    <p class="muted" id="no-release">
+      The app comes with the testnet. It is not ready to download yet.
+    </p>
+    <div class="download-grid" id="download-grid">
+      <span class="dl-card soon" aria-disabled="true">
+        <span class="dl-os">macOS</span>
+        <span class="dl-detail">Coming soon</span>
+      </span>
+      <span class="dl-card soon" aria-disabled="true">
+        <span class="dl-os">Windows</span>
+        <span class="dl-detail">Coming soon</span>
+      </span>
+      <span class="dl-card soon" aria-disabled="true">
+        <span class="dl-os">Linux</span>
+        <span class="dl-detail">Coming soon</span>
+      </span>
+    </div>
+  </section>
+
+  <section id="verify">
+    <span class="kicker">verify</span>
+    <h2>Verify your download</h2>
+    <p class="muted">
+      The app has no release yet. Each release will have two checksum files, <code>SHA256SUMS</code> and <code>SHA3-384SUMS</code>. Calculate the checksum of your download.
+    </p>
+    <pre><code># macOS
+shasum -a 256 CypherCoin*.dmg
+
+# Linux
+sha256sum CypherCoin*.AppImage
+
+# Windows (PowerShell)
+Get-FileHash CypherCoin*-setup.exe -Algorithm SHA256
+
+# SHA3-384, on any system with OpenSSL 1.1.1 or later
+openssl dgst -sha3-384 CypherCoin*</code></pre>
+    <p class="muted small">
+      Compare the result with the line in the checksum file from the same
+      release. If they are different, do not install the app.
+    </p>
+    <p class="muted small">
+      The checksum is the only check for the app files (.dmg, .exe and
+      .AppImage). Nobody signs the checksum files of the app. A checksum finds
+      a damaged download. It does not find a false release page, because an
+      attacker can change the file and the checksum together.
+    </p>
+    <h3>Check the builders' signatures of the command line program</h3>
+    <p class="muted small">
+      There is no release yet, so there are no builder signatures yet. They
+      will cover only the Linux command line program and not the app. At least
+      two separate computers will build that program from the source code. Each
+      builder key signs its checksum with ML-DSA-87, and for now also with
+      ssh-ed25519. On the testnet, one person
+      can hold both keys. Trust the program only when at least two keys signed
+      the same file. The signatures of each release will be in
+      <code>contrib/repro/sigs/</code> in the repository. Use a <code>cyphercoin</code> program that you built from
+      source to check them.
+    </p>
+    <pre><code>cyphercoin verify-release \
+  --signers contrib/repro/builders/allowed_signers.mldsa87 \
+  contrib/repro/sigs/&lt;tag&gt;/SHA3-384SUMS \
+  contrib/repro/sigs/&lt;tag&gt;/*.SHA3-384SUMS.mldsa87.sig</code></pre>
+    <p class="muted small">
+      To build a release yourself and compare it, run <code class="long"><span class="w">contrib/repro/verify.sh</span> &lt;tag&gt; <span class="w">--rebuild</span></code>. The full steps
+      are in <code>docs/REPRODUCIBLE_BUILDS.md</code> in the repository.
+    </p>
+    <p class="muted small">
+      The signatures will protect the command line program from a false release
+      page.
+    </p>
+  </section>
+
+  <section id="unknown-developer">
+    <span class="kicker">unknown developer</span>
+    <h2>"Unknown developer" warnings</h2>
+    <p class="muted small">
+      The project has no code-signing certificates yet. macOS and Windows show a
+      warning because they do not know who made the app. Check the checksum
+      first. Then open the app in this way.
+    </p>
+    <p class="muted small">
+      <strong>macOS.</strong> Open the app once. The system refuses. Open System
+      Settings, then Privacy &amp; Security, and press "Open Anyway".<br />
+      <strong>Windows.</strong> SmartScreen shows "Windows protected your PC".
+      Press "More info", then "Run anyway".<br />
+      <strong>Linux.</strong> Run <code>chmod +x CypherCoin*.AppImage</code>, then
+      open the file.
+    </p>
+  </section>
+
+  <section id="updates">
+    <span class="kicker">updates</span>
+    <h2>How the app updates</h2>
+    <p class="muted small">In Settings, "Install updates" has three values.</p>
+    <ul class="muted small">
+      <li><strong>Automatic</strong> installs an update at the next start. This is the default on the testnet.</li>
+      <li><strong>Ask first</strong> asks before it installs. This is the default on mainnet.</li>
+      <li><strong>Off, only tell me</strong> shows a message.</li>
+    </ul>
+    <p class="muted small">
+      On mainnet, the app always asks before an update that changes the network
+      rules. The app installs an update only if at least two builder keys signed it with ML-DSA-87. The size and the SHA3-384 checksum must also be correct.
+      These checks are for updates inside the app only.
+      The developers cannot force an update.
+    </p>
+    <p class="muted small">
+      If your app uses Tor, updates also use Tor. If a new version fails to
+      start three times, the app goes back to the old version. Windows does not
+      have this function.
+    </p>
+  </section>
+</Base>

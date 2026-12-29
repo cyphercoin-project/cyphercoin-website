@@ -1,0 +1,27 @@
+---
+// Background: plain black with a faint, sharp grid on inner pages. CSS only,
+// no script. The home page draws its own scenes and keeps the field empty.
+interface Props {
+  plain?: boolean;
+}
+const { plain = false } = Astro.props;
+---
+
+<div class:list={["field", { plain }]} aria-hidden="true"></div>
+
+<style>
+  .field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #000;
+    background-image:
+      linear-gradient(rgba(0, 255, 136, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 136, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .field.plain {
+    background-image: none;
+  }
+</style>

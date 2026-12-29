@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="FAQ | CypherCoin"
+  description="Ten short answers about CypherCoin. Buying, mainnet, funding, privacy, quantum computers, mining, recovery words and swaps."
+  active="FAQ"
+>
+  <div class="page page-header" data-live-field>
+    <span class="kicker">faq</span>
+    <h1 data-decrypt>Questions, answered.</h1>
+    <p class="tagline">
+      Ten short answers about CypherCoin.
+    </p>
+  </div>
+
+  <section>
+    <div class="faq">
+      <details>
+        <summary>Can I buy CypherCoin?</summary>
+        <p>No. There is no mainnet yet and no coin is for sale. If a person offers you CypherCoin today, it is a scam. Testnet coins are free, have no value and do not move to mainnet.</p>
+      </details>
+      <details>
+        <summary>When does mainnet start?</summary>
+        <p>There is no date. Mainnet starts when the public testnet shows that the network works. See the <a href="/roadmap/">roadmap</a>.</p>
+      </details>
+      <details>
+        <summary>Who controls CypherCoin?</summary>
+        <p>Nobody has a special key, and no person can stop the network. A normal rule change is a public proposal. It starts four weeks after 90% of the blocks in one day support it.</p>
+      </details>
+      <details>
+        <summary>How is the project funded?</summary>
+        <p>By its developers, who mine under the same rules as everyone. There is no premine, no presale and no developer fee. The project can also take grants and donations, and sell services such as hosted nodes.</p>
+      </details>
+      <details>
+        <summary>Are payments private by default?</summary>
+        <p>Yes, in the desktop app. You can choose a public payment instead. A public payment shows the sender, the receiver and the amount. See <a href="/privacy/">privacy</a>.</p>
+      </details>
+      <details>
+        <summary>Are quantum computers a threat today?</summary>
+        <p>Not today. But a blockchain is a permanent record. An attacker can save it now and break it later. CypherCoin uses cryptography that is made to resist this. See <a href="/quantum/">quantum safety</a>.</p>
+      </details>
+      <details>
+        <summary>Can I mine on my laptop?</summary>
+        <p>Yes. Press <strong>Start mining</strong> in the desktop app. You do not need a pool or special hardware. See <a href="/mining/">mining</a>.</p>
+      </details>
+      <details>
+        <summary>What if I lose my recovery words?</summary>
+        <p>Then nobody can get your coins back, including us. The 24 words are the only backup of your wallet. Write them on paper and keep them offline. Never give them to anyone. We never ask for them.</p>
+      </details>
+      <details>
+        <summary>Can I trade it for Bitcoin?</summary>
+        <p>Yes, over Lightning and without an exchange. Both sides lock their coins. If one side stops, each side gets its own coins back after a time limit. See <a href="/swaps/">swaps</a>.</p>
+      </details>
+      <details>
+        <summary>Is CypherCoin tested?</summary>
+        <p>The project tests and reviews its own code many times. But CypherCoin is new, and the public testnet is not open yet.</p>
+      </details>
+    </div>
+  </section>
+</Base>

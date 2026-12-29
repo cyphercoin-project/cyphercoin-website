@@ -1,0 +1,25 @@
+/* CypherFold and mining: many proofs become one, the fee as one bar of light,
+   and 240 blocks as 240 thin lines. */
+.learn .split { padding-top: clamp(5rem, 18vh, 11rem); padding-bottom: clamp(3rem, 10vh, 7rem); }
+.learn .bar { display: flex; gap: 0; height: 10px; margin: 0 0 clamp(1.6rem, 4vh, 2.6rem); }
+.bar span { border-radius: 5px; }
+.bar .quarter { flex: 1; background: #d9ffe9; box-shadow: 0 0 34px 5px rgba(170, 255, 215, 0.45); }
+.bar .most { flex: 3; background: var(--accent); box-shadow: 0 0 34px 5px rgba(0, 255, 136, 0.4); margin-left: calc(var(--gap) * var(--k, 1)); }
+.split { --gap: clamp(1rem, 3vw, 3rem); }
+.learn .split ul { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 0 var(--gap); margin: 0; padding: 0; }
+.split li strong { display: block; font-size: clamp(3.2rem, 9.5vw, 9rem); font-weight: 650; line-height: 1; letter-spacing: -0.055em; color: #d9ffe9; font-variant-numeric: tabular-nums; }
+.split li + li strong { color: var(--accent); }
+.split li p { max-width: 21rem; margin: 1rem 0 0; }
+
+.learn .mine { padding-top: clamp(4rem, 12vh, 8rem); }
+.mine .rows { margin-top: clamp(2.5rem, 7vh, 4.5rem); }
+.wait { padding-top: clamp(2rem, 7vh, 4rem); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0.5rem clamp(3rem, 7vw, 8rem); align-items: baseline; }
+.wait canvas { display: block; grid-column: 1 / -1; width: 100%; height: clamp(7rem, 20vh, 12rem); margin-bottom: 1.4rem; }
+.wait h3 { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.wait noscript { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .wait { grid-template-columns: minmax(0, 1fr); }
+  .wait canvas { height: 13rem; }
+  .learn .split ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+}
+@media (max-width: 700px) { .split li p { font-size: 1rem; line-height: 1.5; } }

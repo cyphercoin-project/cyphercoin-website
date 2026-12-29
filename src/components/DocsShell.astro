@@ -1,0 +1,71 @@
+---
+// Docs frame: sidebar with search, the page, "On this page" and prev/next.
+import Base from "../layouts/Base.astro";
+import "../styles/docs.css";
+import { orderedDocs, groupDocs, docUrl } from "../lib/docs";
+
+interface Props {
+  title: string;
+  description: string;
+  currentId?: string;
+  headings?: { depth: number; slug: string; text: string }[];
+}
+const { title, description, currentId = "", headings = [] } = Astro.props;
+const docs = await orderedDocs();
+const groups = groupDocs(docs);
+const i = docs.findIndex((d) => d.id === currentId);
+const prev = i > 0 ? docs[i - 1] : undefined;
+const next = i >= 0 && i < docs.length - 1 ? docs[i + 1] : undefined;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<Base title={title} description={description} active="Docs">
+  <div class="docs">
+    <aside class="docs-side">
+      <details class="docs-menu" open data-docs-menu>
+        <summary>Docs menu</summary>
+        <div class="docs-search" data-docs-search hidden>
+          <label class="sr-only" for="docs-q">Search the docs</label>
+          <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+          <ul class="docs-results" data-docs-results hidden></ul>
+        </div>
+        <nav aria-label="Documentation">
+          <a class="docs-home" href="/docs/" aria-current={currentId === "" ? "page" : undefined}>Overview</a>
+          {groups.map((g) => (
+            <div class="docs-group">
+              <h2 class="docs-group-h">{g.section}</h2>
+              {g.pages.map((p) => (
+                <a href={docUrl(p)} aria-current={p.id === currentId ? "page" : undefined}>{p.data.title}</a>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </details>
+    </aside>
+
+    <article class="docs-main">
+      <slot />
+      {(prev || next) && (
+        <nav class="docs-pager" aria-label="Previous and next page">
+          {prev ? <a class="prev" href={docUrl(prev)}><span>Previous</span>{prev.data.title}</a> : <span></span>}
+          {next ? <a class="next" href={docUrl(next)}><span>Next</span>{next.data.title}</a> : <span></span>}
+        </nav>
+      )}
+    </article>
+
+    <aside class="docs-toc" aria-label="On this page">
+      {toc.length > 0 && (
+        <>
+          <h2 class="docs-group-h">On this page</h2>
+          {toc.map((h) => (
+            <a class={`d${h.depth}`} href={`#${h.slug}`}>{h.text}</a>
+          ))}
+        </>
+      )}
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/docs";
+</script>

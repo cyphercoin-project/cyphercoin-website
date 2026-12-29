@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Run a node | CypherCoin"
+  description="Run your own CypherCoin node. It checks each block and each proof, so you trust no server."
+  active="Get started"
+>
+  <div class="page page-header" data-live-field>
+    <span class="kicker">run a node</span>
+    <h1 data-decrypt>Run a node.</h1>
+    <p class="tagline">
+      A node checks each block and each proof. It trusts no server.
+    </p>
+  </div>
+
+  <section>
+    <span class="kicker">01 app</span>
+    <h2>The easy way</h2>
+    <div class="prose">
+      <p>
+        The desktop app has a full node in it. The node runs while the app is open. See <a href="/download/">Download</a>.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">02 server</span>
+    <h2>A node that always runs</h2>
+    <div class="prose">
+      <p>
+        On a server, use the command line. This command starts a testnet node. The public testnet has not started yet, and a testnet chain that you make today is not part of it.
+      </p>
+    </div>
+    <pre><code>cyphercoin node --network testnet</code></pre>
+    <div class="prose">
+      <p>
+        By default, a node keeps the full blocks of the last 3 days, or fewer if they do not fit in 20 GB. The docs have all steps.
+      </p>
+      <ul>
+        <li><a href="/docs/run-a-node/command-line/">Build the program and start a node</a></li>
+        <li><a href="/docs/run-a-node/service/">Run it as a service</a></li>
+        <li><a href="/docs/run-a-node/tor-and-ports/">Open a port or use Tor</a></li>
+        <li><a href="/docs/run-a-node/node-modes/">Choose how many blocks it keeps</a></li>
+        <li><a href="/docs/run-a-node/troubleshooting/">Solve a problem</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
